@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Connect Helper",
+  "version": "1.0.0",
+  "description": "Assist with reviewing and sending connection invites on LinkedIn's My Network > Grow page. Manual approval required by default.",
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon.png",
+      "48": "icons/icon.png",
+      "128": "icons/icon.png"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/mynetwork/grow/*",
+        "https://www.linkedin.com/mynetwork/grow",
+        "https://www.linkedin.com/mynetwork/*",
+        "https://www.linkedin.com/mynetwork"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["https://www.linkedin.com/*"]
+    }
+  ]
+}
